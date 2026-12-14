@@ -1,5 +1,5 @@
 let works = [];
-let visibleCount = 4; // Сколько кейсов показывать сразу
+let visibleCount = 4;
 
 const list = document.getElementById("works-list");
 const popup = document.getElementById("popup");
@@ -28,14 +28,9 @@ function renderContactIcons() {
     const created = document.createElement("div");
     created.className = "contact-icons";
     const anchor = document.querySelector(".hero-subtitle") || document.querySelector("h1");
-    if (anchor && anchor.parentElement) {
-      anchor.parentElement.append(created);
-    } else {
-      document.body.prepend(created);
-    }
+    if (anchor && anchor.parentElement) anchor.parentElement.append(created);
     containers = [created];
   }
-
   containers.forEach(function (container) {
     container.innerHTML = "";
     CONTACT_LINKS.forEach(function (contact) {
@@ -51,19 +46,16 @@ function renderContactIcons() {
   });
 }
 
-renderContactIcons();
-
 /* --- Рендер кейсов --- */
 function renderWorks(append = false) {
   if (!append) list.innerHTML = "";
-
   const limit = append ? works.length : Math.min(visibleCount, works.length);
   const startIndex = append ? visibleCount : 0;
 
   for (let i = startIndex; i < limit; i++) {
     const work = works[i];
     const block = document.createElement("article");
-    block.className = "case-block fade-in-up";
+    block.className = "case-block";
     block.dataset.index = i;
 
     const cover = document.createElement("div");
@@ -85,36 +77,31 @@ function renderWorks(append = false) {
     list.append(block);
   }
 
-  // Управление кнопкой "Показать ещё"
   if (works.length > visibleCount && !append) {
     showMoreBtn.hidden = false;
   } else {
     showMoreBtn.hidden = true;
   }
-
-  // Запуск анимации появления для новых элементов
   observeElements();
 }
 
-showMoreBtn.addEventListener("click", function () {
-  renderWorks(true);
-});
+showMoreBtn.addEventListener("click", function () { renderWorks(true); });
 
-/* --- Анимация при скролле (Intersection Observer) --- */
+/* --- Анимация появления при скролле --- */
 function observeElements() {
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".case-block").forEach(el => el.classList.add("is-visible"));
+    return;
+  }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, index) => {
       if (entry.isIntersecting) {
-        // Небольшая задержка для каскадного эффекта
-        setTimeout(() => {
-          entry.target.classList.add("is-visible");
-        }, index * 100);
+        setTimeout(() => entry.target.classList.add("is-visible"), index * 100);
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-  document.querySelectorAll(".fade-in-up:not(.is-visible)").forEach(el => observer.observe(el));
+  document.querySelectorAll(".case-block:not(.is-visible)").forEach(el => observer.observe(el));
 }
 
 /* --- Попап --- */
@@ -123,7 +110,6 @@ function createCloseButton() {
     const text = (el.textContent || "").trim().toLowerCase();
     if (el.hasAttribute("data-close") || text.indexOf("закрыть") !== -1) el.remove();
   });
-
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "popup-close-circle";
@@ -202,12 +188,22 @@ document.addEventListener("keydown", function (event) {
 });
 
 /* --- Загрузка данных --- */
-fetch("cases.json")
-  .then(response => response.json())
-  .then(data => {
-    works = data.works;
-    projectCountEl.textContent = works.length; // Обновляем счётчик
-    renderWorks();
-    observeElements(); // Запускаем анимацию для hero-элементов
-  })
-  .catch(error => console.error("Не удалось загрузить cases.json:", error));
+renderContactIcons();
+
+Promise.all([
+  fetch("cases.json").then(r => r.json()),
+  fetch("site.json").then(r => r.json()).catch(() => ({ resume: "" }))
+])
+.then(([casesData, siteData]) => {
+  works = casesData.works || [];
+  if (projectCountEl) projectCountEl.textContent = works.length;
+
+  const resumeLink = document.getElementById("resume-link");
+  if (resumeLink && siteData && siteData.resume) {
+    resumeLink.href = siteData.resume;
+    resumeLink.classList.remove("hidden");
+  }
+
+  renderWorks();
+})
+.catch(error => console.error("Не удалось загрузить данные:", error));
