@@ -55,20 +55,13 @@ body {
   align-items: stretch;
 }
 
-.hero-left,
-.hero-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
 .hero-left {
-  flex: 1 1 45%;
+  flex: 1; /* было flex: 1 1 45% */
   min-width: 0;
 }
 
 .hero-right {
-  flex: 1 1 55%;
+  flex: 1; /* было flex: 1 1 55% */
   min-width: 0;
 }
 
@@ -94,7 +87,7 @@ h1 {
   margin: 0;
   max-width: 520px;
   border-left: 1px solid rgba(87, 213, 201, 0.25);
-  padding-left: 48px;
+  padding-left: 24px; /* было 32px */
 }
 
 /* --- Счётчик и резюме (нижний ряд правой колонки) --- */
@@ -490,10 +483,14 @@ h1 {
     padding: 60px 24px 40px;
     min-height: auto;
   }
-  .hero-inner {
-    flex-direction: column;
-    gap: 32px;
-  }
+ .hero-inner {
+  display: flex;
+  gap: 24px; /* было 32px */
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  align-items: stretch;
+}
   .hero-right {
     border-left: none;
   }
