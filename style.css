@@ -40,6 +40,14 @@ body {
 
 .hero-inner {
   display: flex;
+  gap: 32px; /* было 48px */
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  align-items: stretch;
+}
+ {
+  display: flex;
   gap: 48px;
   max-width: 1400px;
   margin: 0 auto;
@@ -489,16 +497,14 @@ h1 {
   .hero-right {
     border-left: none;
   }
-  .hero-subtitle {
-    border-left: none;
-    padding-left: 0;
-  }
-  .hero-counter {
-    justify-content: flex-end;
-  }
-  .resume-link {
-    justify-content: flex-end;
-  }
+.hero-subtitle {
+  font-size: clamp(16px, 1.6vw, 19px);
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 520px;
+  border-left: 1px solid rgba(87, 213, 201, 0.25);
+  padding-left: 32px; /* было 48px */
 }
 
 @media (max-width: 768px) {
