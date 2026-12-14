@@ -30,7 +30,7 @@ body {
   padding: 0 40px;
 }
 
-/* --- Hero секция: flex с абсолютной линией --- */
+/* --- Hero секция: grid 50/50, линия у текста --- */
 .hero {
   min-height: 65vh;
   display: flex;
@@ -39,35 +39,28 @@ body {
 }
 
 .hero-inner {
-  position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
   width: 100%;
-  align-items: flex-start;
+  align-items: start;
 }
 
 .hero-left {
-  width: 52%;
-  padding-right: 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 320px;
-  text-align: right;
+  text-align: left;
 }
 
 .hero-divider {
-  position: absolute;
-  left: 52%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: rgba(87, 213, 201, 0.3);
-  transform: translateX(-50%);
+  display: none;
 }
 
 .hero-right {
-  width: 48%;
-  padding-left: 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -95,6 +88,8 @@ h1 {
   line-height: 1.6;
   margin: 0;
   text-align: left;
+  border-left: 2px solid rgba(87, 213, 201, 0.3);
+  padding-left: 24px;
 }
 
 /* --- Счётчик и резюме --- */
@@ -110,7 +105,6 @@ h1 {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  flex-direction: row-reverse;
 }
 
 .counter-number {
@@ -168,7 +162,7 @@ h1 {
   display: flex;
   gap: 16px;
   margin-top: auto;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .contact-icons .icon-link {
@@ -492,20 +486,17 @@ h1 {
     min-height: auto;
   }
   .hero-inner {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 32px;
   }
-  .hero-divider {
-    display: none;
-  }
   .hero-left, .hero-right {
-    width: 100%;
-    padding: 0;
     min-height: auto;
-    text-align: left;
+  }
+  .hero-subtitle {
+    border-left: none;
+    padding-left: 0;
   }
   .hero-counter {
-    flex-direction: row;
     justify-content: flex-end;
   }
   .hero-stats {
@@ -521,26 +512,21 @@ h1 {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  
   .hero {
     padding: 60px 20px 40px;
   }
-
   .footer-content {
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
-
   .footer-right {
     justify-content: center;
   }
-
   .popup-header {
     padding: 20px 64px 20px 20px;
     min-height: 80px;
   }
-
   .popup-close-circle {
     right: 16px;
     width: 44px;
