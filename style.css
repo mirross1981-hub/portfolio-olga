@@ -30,7 +30,7 @@ body {
   padding: 0 40px;
 }
 
-/* --- Hero секция: flex с абсолютной линией по центру --- */
+/* --- Hero секция: flex с абсолютной линией --- */
 .hero {
   min-height: 65vh;
   display: flex;
@@ -41,14 +41,12 @@ body {
 .hero-inner {
   position: relative;
   display: flex;
-  max-width: 1200px;
-  margin: 0 auto;
   width: 100%;
   align-items: flex-start;
 }
 
 .hero-left {
-  width: 50%;
+  width: 52%;
   padding-right: 32px;
   display: flex;
   flex-direction: column;
@@ -59,7 +57,7 @@ body {
 
 .hero-divider {
   position: absolute;
-  left: 50%;
+  left: 52%;
   top: 0;
   bottom: 0;
   width: 2px;
@@ -68,7 +66,7 @@ body {
 }
 
 .hero-right {
-  width: 50%;
+  width: 48%;
   padding-left: 32px;
   display: flex;
   flex-direction: column;
