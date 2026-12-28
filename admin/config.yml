@@ -20,15 +20,27 @@ collections:
               - { label: "Название", name: "title", widget: "string", required: true }
               - { label: "Теги", name: "tag", widget: "string", required: false }
               - { label: "Описание", name: "description", widget: "text", required: false }
-              - { label: "Обложка (путь к файлу)", name: "cover", widget: "string", required: false }
+              - label: "Обложка"
+                name: "cover"
+                widget: "image"
+                required: false
+                choose_folder: true
+                media_folder: "img"
+                public_folder: "img"
               - label: "Экраны"
                 name: "screens"
                 widget: "list"
                 required: false
                 fields:
-                  - { label: "Путь к картинке", name: "src", widget: "string", required: false }
+                  - label: "Картинка"
+                    name: "src"
+                    widget: "image"
+                    required: false
+                    choose_folder: true
+                    media_folder: "img"
+                    public_folder: "img"
                   - { label: "Описание", name: "alt", widget: "string", required: false }
-                    - name: "site"
+  - name: "site"
     label: "Настройки сайта"
     icon: "cog"
     files:
@@ -36,7 +48,10 @@ collections:
         label: "Общие настройки"
         file: "site.json"
         fields:
-          - label: "Имя файла резюме (PDF)"
+          - label: "Резюме (PDF)"
             name: "resume"
-            widget: "string"
-            hint: "Загрузите файл resume.pdf в папку img/ через VS Code, затем напишите здесь его точное имя (например: img/resume.pdf)."
+            widget: "file"
+            required: false
+            choose_folder: true
+            media_folder: "img"
+            public_folder: "img"
