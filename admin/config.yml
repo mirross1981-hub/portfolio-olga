@@ -28,3 +28,15 @@ collections:
                 fields:
                   - { label: "Путь к картинке", name: "src", widget: "string", required: false }
                   - { label: "Описание", name: "alt", widget: "string", required: false }
+                    - name: "site"
+    label: "Настройки сайта"
+    icon: "cog"
+    files:
+      - name: "general"
+        label: "Общие настройки"
+        file: "site.json"
+        fields:
+          - label: "Имя файла резюме (PDF)"
+            name: "resume"
+            widget: "string"
+            hint: "Загрузите файл resume.pdf в папку img/ через VS Code, затем напишите здесь его точное имя (например: img/resume.pdf)."
