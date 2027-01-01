@@ -424,6 +424,13 @@
       transform: translateY(0);
     }
 
+    .convert-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
     @media (max-width: 900px) {
       .admin-layout {
         grid-template-columns: 1fr;
@@ -488,9 +495,10 @@
             <input type="file" id="folder-input" webkitdirectory directory style="display: none;">
           </div>
           <div class="preview-grid" id="folder-preview"></div>
+          <div class="convert-hint">💡 Клик по превью → файл автоматически конвертируется в WebP и скачается. Перемести его в папку проекта.</div>
           <div class="form-group" style="margin-top: 16px;">
             <label for="cover-path">Путь к обложке</label>
-            <input type="text" id="cover-path" placeholder="img/FDY_Music/frame-01.png">
+            <input type="text" id="cover-path" placeholder="img/FDY_Music/cover.webp">
           </div>
         </div>
 
@@ -540,6 +548,36 @@
       setTimeout(() => notif.classList.remove('show'), 3000);
     }
 
+    // Конвертация в WebP
+    function convertToWebP(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          canvas.toBlob((blob) => {
+            callback(blob);
+          }, 'image/webp', 0.85);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Скачивание файла
+    function downloadFile(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
     // Загрузка cases.json
     async function loadCases() {
       try {
@@ -584,8 +622,49 @@
       document.getElementById('case-description').value = caseItem.description || '';
       document.getElementById('cover-path').value = caseItem.cover || '';
 
-      renderScreensList(caseItem.screens || []);
-      renderCaseList();
+function renderScreensList(screens) {
+  const list = document.getElementById('screens-list');
+  list.innerHTML = '';
+
+  screens.forEach((screen, index) => {
+    const fileName = screen.src ? screen.src.split('/').pop() : 'Не выбран';
+    const item = document.createElement('div');
+    item.className = 'screen-item';
+    item.innerHTML = `
+      <div class="screen-item-preview" style="background-image: url('${screen.src || ''}')"></div>
+      <div class="screen-item-info">
+        <div class="screen-item-title">Экран ${index + 1}: ${fileName}</div>
+        <input type="text" placeholder="Путь к картинке (img/FDY_Music/frame-01.webp)" value="${screen.src || ''}" data-screen-src="${index}">
+        <input type="text" placeholder="Описание" value="${screen.alt || ''}" data-screen-alt="${index}" style="margin-top: 4px;">
+      </div>
+      <button class="screen-item-remove" data-remove-screen="${index}">✕</button>
+    `;
+    list.appendChild(item);
+  });
+
+  list.querySelectorAll('[data-remove-screen]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const idx = parseInt(e.target.dataset.removeScreen);
+      cases[currentCaseIndex].screens.splice(idx, 1);
+      renderScreensList(cases[currentCaseIndex].screens);
+    });
+  });
+
+  list.querySelectorAll('[data-screen-alt]').forEach(input => {
+    input.addEventListener('input', (e) => {
+      const idx = parseInt(e.target.dataset.screenAlt);
+      cases[currentCaseIndex].screens[idx].alt = e.target.value;
+    });
+  });
+
+  list.querySelectorAll('[data-screen-src]').forEach(input => {
+    input.addEventListener('input', (e) => {
+      const idx = parseInt(e.target.dataset.screenSrc);
+      cases[currentCaseIndex].screens[idx].src = e.target.value;
+      renderScreensList(cases[currentCaseIndex].screens);
+    });
+  });
+}      renderCaseList();
     }
 
     // Выбор папки
@@ -599,7 +678,7 @@
       renderFolderPreview();
     });
 
-    // Рендер превью папки
+    // Рендер превью папки с конвертацией
     function renderFolderPreview() {
       const preview = document.getElementById('folder-preview');
       preview.innerHTML = '';
@@ -611,13 +690,20 @@
         item.innerHTML = `<div class="preview-item-name">${file.name}</div>`;
         item.addEventListener('click', () => {
           const path = document.getElementById('folder-path').value || 'img';
-          const fullPath = `${path}/${file.name}`;
+          const webpName = file.name.replace(/\.[^.]+$/, '') + '.webp';
+          const fullPath = `${path}/${webpName}`;
+          
+          // Конвертируем и скачиваем
+          convertToWebP(file, (blob) => {
+            downloadFile(blob, webpName);
+            showNotification(`✅ Конвертировано: ${webpName}. Перемести файл в ${path}/`);
+          });
+
           document.getElementById('cover-path').value = fullPath;
           if (currentCaseIndex !== null) {
             cases[currentCaseIndex].cover = fullPath;
             renderCaseList();
           }
-          showNotification(`✅ Обложка: ${file.name}`);
         });
         preview.appendChild(item);
       });
