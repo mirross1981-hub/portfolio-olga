@@ -4,58 +4,58 @@
       "title": "Интернет-магазин скейтбордов и аксессуаров к ним",
       "tag": "Лендинг, UI/UX",
       "description": "Концепт лендинга магазина скейтбордов для молодой аудитории.",
-      "cover": "img/dekalend-01.png",
+      "cover": "img/Dekaland/dekalend-01.png",
       "screens": [
         {
-          "src": "img/dekalend-01.png",
+          "src": "img/Dekaland/dekalend-01.png",
           "alt": "Обложка кейса: СКЕЙТ БОРД"
         },
         {
-          "src": "img/dekalend-02.png",
+          "src": "img/Dekaland/dekalend-02.png",
           "alt": "О проекте: цель, роль, сроки, инструменты"
         },
         {
-          "src": "img/dekalend-03.png",
+          "src": "img/Dekaland/dekalend-03.png",
           "alt": "Мокап главного экрана со статистикой"
         },
         {
-          "src": "img/dekalend-04.png",
+          "src": "img/Dekaland/dekalend-04.png",
           "alt": "Вдохновение и анализ: референсы и мудборд"
         },
         {
-          "src": "img/dekalend-05.png",
+          "src": "img/Dekaland/dekalend-05.png",
           "alt": "Борд: палитра, шрифты, фотоконтент"
         },
         {
-          "src": "img/dekalend-06.png",
+          "src": "img/Dekaland/dekalend-06.png",
           "alt": "Структура и логика: UX-архитектура"
         },
         {
-          "src": "img/dekalend-07.png",
+          "src": "img/Dekaland/dekalend-07.png",
           "alt": "Прототипы и вайрфреймы"
         },
         {
-          "src": "img/dekalend-08.png",
+          "src": "img/Dekaland/dekalend-08.png",
           "alt": "Визуальный дизайн: контрасты и акценты"
         },
         {
-          "src": "img/dekalend-09.png",
+          "src": "img/Dekaland/dekalend-09.png",
           "alt": "Фотоконтент: динамичный кадр"
         },
         {
-          "src": "img/dekalend-10.png",
+          "src": "img/Dekaland/dekalend-10.png",
           "alt": "Фотоконтент: сцены из скейт-парка"
         },
         {
-          "src": "img/dekalend-11.png",
+          "src": "img/Dekaland/dekalend-11.png",
           "alt": "Мокап главного экрана каталога"
         },
         {
-          "src": "img/dekalend-12.png",
+          "src": "img/Dekaland/dekalend-12.png",
           "alt": "Мокап блока о нас"
         },
         {
-          "src": "img/dekalend-13.png",
+          "src": "img/Dekaland/dekalend-13.png",
           "alt": "Футер кейса: роль и специализация"
         }
       ]
@@ -64,6 +64,7 @@
       "title": "Редизайн сайта FDY Music",
       "tag": "UI/UX",
       "description": "Онлайн-сервис для бронирования студий звукозаписи с лицензионной фоновой музыкой.",
+<<<<<<< HEAD
       "cover": "img/Frame-1.png",
       "screens": [
         {
@@ -101,6 +102,45 @@
         {
           "src": "img/Frame 9.png",
           "alt": ""
+=======
+      "cover": "img/frame-1.png",
+      "screens": [
+        {
+          "src": "img/frame-1.png",
+          "alt": "Главный экран"
+        },
+        {
+          "src": "img/frame-2.png",
+          "alt": "Экран 2"
+        },
+        {
+          "src": "img/frame-3.png",
+          "alt": "Экран 3"
+        },
+        {
+          "src": "img/frame-4.png",
+          "alt": "Экран 4"
+        },
+        {
+          "src": "img/frame-5.png",
+          "alt": "Экран 5"
+        },
+        {
+          "src": "img/frame-6.png",
+          "alt": "Экран 6"
+        },
+        {
+          "src": "img/frame-7.png",
+          "alt": "Экран 7"
+        },
+        {
+          "src": "img/frame-8.png",
+          "alt": "Экран 8"
+        },
+        {
+          "src": "img/frame-9.png",
+          "alt": "Экран 9"
+>>>>>>> eed5572b125174ec30b060b3d49ff89f575c2da1
         }
       ]
     },
