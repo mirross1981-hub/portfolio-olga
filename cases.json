@@ -6,36 +6,102 @@
       "description": "Концепт лендинга магазина скейтбордов для молодой аудитории.",
       "cover": "img/Dekaland/dekalend-01.png",
       "screens": [
-        { "src": "img/Dekaland/dekalend-01.png", "alt": "Обложка кейса" },
-        { "src": "img/Dekaland/dekalend-02.png", "alt": "О проекте" },
-        { "src": "img/Dekaland/dekalend-03.png", "alt": "Мокап главного экрана" },
-        { "src": "img/Dekaland/dekalend-04.png", "alt": "Вдохновение и анализ" },
-        { "src": "img/Dekaland/dekalend-05.png", "alt": "Борд" },
-        { "src": "img/Dekaland/dekalend-06.png", "alt": "Структура и логика" },
-        { "src": "img/Dekaland/dekalend-07.png", "alt": "Прототипы" },
-        { "src": "img/Dekaland/dekalend-08.png", "alt": "Визуальный дизайн" },
-        { "src": "img/Dekaland/dekalend-09.png", "alt": "Фотоконтент 1" },
-        { "src": "img/Dekaland/dekalend-10.png", "alt": "Фотоконтент 2" },
-        { "src": "img/Dekaland/dekalend-11.png", "alt": "Мокап каталога" },
-        { "src": "img/Dekaland/dekalend-12.png", "alt": "Мокап о нас" },
-        { "src": "img/Dekaland/dekalend-13.png", "alt": "Футер кейса" }
+        {
+          "src": "img/Dekaland/dekalend-01.png",
+          "alt": "Обложка кейса"
+        },
+        {
+          "src": "img/Dekaland/dekalend-02.png",
+          "alt": "О проекте"
+        },
+        {
+          "src": "img/Dekaland/dekalend-03.png",
+          "alt": "Мокап главного экрана"
+        },
+        {
+          "src": "img/Dekaland/dekalend-04.png",
+          "alt": "Вдохновение и анализ"
+        },
+        {
+          "src": "img/Dekaland/dekalend-05.png",
+          "alt": "Борд"
+        },
+        {
+          "src": "img/Dekaland/dekalend-06.png",
+          "alt": "Структура и логика"
+        },
+        {
+          "src": "img/Dekaland/dekalend-07.png",
+          "alt": "Прототипы"
+        },
+        {
+          "src": "img/Dekaland/dekalend-08.png",
+          "alt": "Визуальный дизайн"
+        },
+        {
+          "src": "img/Dekaland/dekalend-09.png",
+          "alt": "Фотоконтент 1"
+        },
+        {
+          "src": "img/Dekaland/dekalend-10.png",
+          "alt": "Фотоконтент 2"
+        },
+        {
+          "src": "img/Dekaland/dekalend-11.png",
+          "alt": "Мокап каталога"
+        },
+        {
+          "src": "img/Dekaland/dekalend-12.png",
+          "alt": "Мокап о нас"
+        },
+        {
+          "src": "img/Dekaland/dekalend-13.png",
+          "alt": "Футер кейса"
+        }
       ]
     },
     {
       "title": "Редизайн сайта FDY Music",
-      "tag": "UI/UX",
+      "tag": "Редизайн. Сайт. UI/UX",
       "description": "Онлайн-сервис для бронирования студий звукозаписи с лицензионной фоновой музыкой.",
       "cover": "img/FDY_Music/frame-01.png",
       "screens": [
-        { "src": "img/FDY_Music/frame-01.png", "alt": "Главный экран" },
-        { "src": "img/FDY_Music/frame-02.png", "alt": "Экран 2" },
-        { "src": "img/FDY_Music/frame-03.png", "alt": "Экран 3" },
-        { "src": "img/FDY_Music/frame-04.png", "alt": "Экран 4" },
-        { "src": "img/FDY_Music/frame-05.png", "alt": "Экран 5" },
-        { "src": "img/FDY_Music/frame-06.png", "alt": "Экран 6" },
-        { "src": "img/FDY_Music/frame-07.png", "alt": "Экран 7" },
-        { "src": "img/FDY_Music/frame-08.png", "alt": "Экран 8" },
-        { "src": "img/FDY_Music/frame-09.png", "alt": "Экран 9" }
+        {
+          "src": "img/FDY_Music/frame-01.png",
+          "alt": "Главный экран"
+        },
+        {
+          "src": "img/FDY_Music/frame-02.png",
+          "alt": "Экран 2"
+        },
+        {
+          "src": "img/FDY_Music/frame-03.png",
+          "alt": "Экран 3"
+        },
+        {
+          "src": "img/FDY_Music/frame-04.png",
+          "alt": "Экран 4"
+        },
+        {
+          "src": "img/FDY_Music/frame-05.png",
+          "alt": "Экран 5"
+        },
+        {
+          "src": "img/FDY_Music/frame-06.png",
+          "alt": "Экран 6"
+        },
+        {
+          "src": "img/FDY_Music/frame-07.png",
+          "alt": "Экран 7"
+        },
+        {
+          "src": "img/FDY_Music/frame-08.png",
+          "alt": "Экран 8"
+        },
+        {
+          "src": "img/FDY_Music/frame-09.png",
+          "alt": "Экран 9"
+        }
       ]
     }
   ]
