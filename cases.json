@@ -27,15 +27,15 @@
       "description": "Онлайн-сервис для бронирования студий звукозаписи с лицензионной фоновой музыкой.",
       "cover": "img/FDY_Music/Frame 1.png",
       "screens": [
-        { "src": "img/FDY_Music/Frame 1.png", "alt": "Главный экран" },
-        { "src": "img/FDY_Music/Frame 2.png", "alt": "Экран 2" },
-        { "src": "img/FDY_Music/Frame 3.png", "alt": "Экран 3" },
-        { "src": "img/FDY_Music/Frame 4.png", "alt": "Экран 4" },
-        { "src": "img/FDY_Music/Frame 5.png", "alt": "Экран 5" },
-        { "src": "img/FDY_Music/Frame 6.png", "alt": "Экран 6" },
-        { "src": "img/FDY_Music/Frame 7.png", "alt": "Экран 7" },
-        { "src": "img/FDY_Music/Frame 8.png", "alt": "Экран 8" },
-        { "src": "img/FDY_Music/Frame 9.png", "alt": "Экран 9" }
+        { "src": "img/FDY_Music/Frame-1.png", "alt": "Главный экран" },
+        { "src": "img/FDY_Music/Frame-2.png", "alt": "Экран 2" },
+        { "src": "img/FDY_Music/Frame-3.png", "alt": "Экран 3" },
+        { "src": "img/FDY_Music/Frame-4.png", "alt": "Экран 4" },
+        { "src": "img/FDY_Music/Frame-5.png", "alt": "Экран 5" },
+        { "src": "img/FDY_Music/Frame-6.png", "alt": "Экран 6" },
+        { "src": "img/FDY_Music/Frame-7.png", "alt": "Экран 7" },
+        { "src": "img/FDY_Music/Frame-8.png", "alt": "Экран 8" },
+        { "src": "img/FDY_Music/Frame-9.png", "alt": "Экран 9" }
       ]
     },
     {

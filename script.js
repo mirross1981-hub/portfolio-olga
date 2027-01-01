@@ -6,6 +6,7 @@ const popup = document.getElementById("popup");
 const popupContent = document.getElementById("popup-content");
 const projectCountEl = document.getElementById("project-count");
 const showMoreBtn = document.getElementById("show-more-btn");
+const worksError = document.getElementById("works-error");
 
 const caseTemplate = [
   { caption: "Обложка кейса", text: "Заглушка: экран-обложка кейса." },
@@ -15,7 +16,7 @@ const caseTemplate = [
   { caption: "Результаты", text: "Заглушка: итоги и выводы." }
 ];
 
-/* --- Иконки контактов --- */
+/* --- Иконки контактов (только рендер, без создания дубля) --- */
 const CONTACT_LINKS = [
   { href: "mailto:topol063@yandex.ru", label: "Написать на почту", title: "Почта", external: false, icon: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>' },
   { href: "https://t.me/graph_design63", label: "Telegram", title: "Telegram", external: true, icon: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>' },
@@ -23,26 +24,19 @@ const CONTACT_LINKS = [
 ];
 
 function renderContactIcons() {
-  let containers = document.querySelectorAll(".contact-icons");
-  if (containers.length === 0) {
-    const created = document.createElement("div");
-    created.className = "contact-icons";
-    const anchor = document.querySelector(".hero-subtitle") || document.querySelector("h1");
-    if (anchor && anchor.parentElement) anchor.parentElement.append(created);
-    containers = [created];
-  }
-  containers.forEach(function (container) {
-    container.innerHTML = "";
-    CONTACT_LINKS.forEach(function (contact) {
-      const link = document.createElement("a");
-      link.href = contact.href;
-      link.className = "icon-link";
-      link.setAttribute("aria-label", contact.label);
-      link.title = contact.title;
-      if (contact.external) { link.target = "_blank"; link.rel = "noopener"; }
-      link.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + contact.icon + "</svg>";
-      container.append(link);
-    });
+  const container = document.querySelector(".contact-icons");
+  if (!container) return; // ошибка 2: не создаём дубль, если нет в HTML
+  
+  container.innerHTML = "";
+  CONTACT_LINKS.forEach(function (contact) {
+    const link = document.createElement("a");
+    link.href = contact.href;
+    link.className = "icon-link";
+    link.setAttribute("aria-label", contact.label);
+    link.title = contact.title;
+    if (contact.external) { link.target = "_blank"; link.rel = "noopener"; }
+    link.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + contact.icon + "</svg>";
+    container.append(link);
   });
 }
 
@@ -57,6 +51,9 @@ function renderWorks(append = false) {
     const block = document.createElement("article");
     block.className = "case-block";
     block.dataset.index = i;
+    block.setAttribute("tabindex", "0"); // ошибка 9: клавиатурная навигация
+    block.setAttribute("role", "button");
+    block.setAttribute("aria-label", "Открыть кейс: " + work.title);
 
     const cover = document.createElement("div");
     cover.className = "case-cover";
@@ -177,8 +174,20 @@ list.addEventListener("click", function (event) {
   if (block) openPopup(Number(block.dataset.index));
 });
 
+// ошибка 9: клавиатурная навигация (Enter/Space)
+list.addEventListener("keydown", function (event) {
+  if (event.key === "Enter" || event.key === " ") {
+    const block = event.target.closest(".case-block");
+    if (block) {
+      event.preventDefault();
+      openPopup(Number(block.dataset.index));
+    }
+  }
+});
+
 popup.addEventListener("click", function (event) {
-  if (event.target.closest("[data-close]") || event.target === popup || event.target.classList.contains("popup-inner")) {
+  // ошибка 3: точная проверка клика по фону
+  if (event.target.closest("[data-close]") || event.target === popup || event.target === popupContent.parentElement) {
     closePopup();
   }
 });
@@ -191,13 +200,18 @@ document.addEventListener("keydown", function (event) {
 renderContactIcons();
 
 Promise.all([
-  fetch("cases.json").then(r => r.json()),
+  fetch("cases.json").then(r => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }),
   fetch("site.json").then(r => r.json()).catch(() => ({ resume: "" }))
 ])
 .then(([casesData, siteData]) => {
   works = casesData.works || [];
-  if (projectCountEl) projectCountEl.textContent = works.length;
-
-    renderWorks();
+  if (projectCountEl) projectCountEl.textContent = works.length; // ошибка 4: подставляем число
+  renderWorks();
 })
-.catch(error => console.error("Не удалось загрузить данные:", error));
+.catch(error => {
+  console.error("Не удалось загрузить данные:", error);
+  if (worksError) worksError.hidden = false; // ошибка 8: показываем fallback
+});
