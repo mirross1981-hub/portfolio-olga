@@ -6,150 +6,37 @@
       "description": "Концепт лендинга магазина скейтбордов для молодой аудитории.",
       "cover": "img/Dekaland/dekalend-01.png",
       "screens": [
-        {
-          "src": "img/Dekaland/dekalend-01.png",
-          "alt": "Обложка кейса: СКЕЙТ БОРД"
-        },
-        {
-          "src": "img/Dekaland/dekalend-02.png",
-          "alt": "О проекте: цель, роль, сроки, инструменты"
-        },
-        {
-          "src": "img/Dekaland/dekalend-03.png",
-          "alt": "Мокап главного экрана со статистикой"
-        },
-        {
-          "src": "img/Dekaland/dekalend-04.png",
-          "alt": "Вдохновение и анализ: референсы и мудборд"
-        },
-        {
-          "src": "img/Dekaland/dekalend-05.png",
-          "alt": "Борд: палитра, шрифты, фотоконтент"
-        },
-        {
-          "src": "img/Dekaland/dekalend-06.png",
-          "alt": "Структура и логика: UX-архитектура"
-        },
-        {
-          "src": "img/Dekaland/dekalend-07.png",
-          "alt": "Прототипы и вайрфреймы"
-        },
-        {
-          "src": "img/Dekaland/dekalend-08.png",
-          "alt": "Визуальный дизайн: контрасты и акценты"
-        },
-        {
-          "src": "img/Dekaland/dekalend-09.png",
-          "alt": "Фотоконтент: динамичный кадр"
-        },
-        {
-          "src": "img/Dekaland/dekalend-10.png",
-          "alt": "Фотоконтент: сцены из скейт-парка"
-        },
-        {
-          "src": "img/Dekaland/dekalend-11.png",
-          "alt": "Мокап главного экрана каталога"
-        },
-        {
-          "src": "img/Dekaland/dekalend-12.png",
-          "alt": "Мокап блока о нас"
-        },
-        {
-          "src": "img/Dekaland/dekalend-13.png",
-          "alt": "Футер кейса: роль и специализация"
-        }
+        { "src": "img/Dekaland/dekalend-01.png", "alt": "Обложка кейса" },
+        { "src": "img/Dekaland/dekalend-02.png", "alt": "О проекте" },
+        { "src": "img/Dekaland/dekalend-03.png", "alt": "Мокап главного экрана" },
+        { "src": "img/Dekaland/dekalend-04.png", "alt": "Вдохновение и анализ" },
+        { "src": "img/Dekaland/dekalend-05.png", "alt": "Борд" },
+        { "src": "img/Dekaland/dekalend-06.png", "alt": "Структура и логика" },
+        { "src": "img/Dekaland/dekalend-07.png", "alt": "Прототипы" },
+        { "src": "img/Dekaland/dekalend-08.png", "alt": "Визуальный дизайн" },
+        { "src": "img/Dekaland/dekalend-09.png", "alt": "Фотоконтент 1" },
+        { "src": "img/Dekaland/dekalend-10.png", "alt": "Фотоконтент 2" },
+        { "src": "img/Dekaland/dekalend-11.png", "alt": "Мокап каталога" },
+        { "src": "img/Dekaland/dekalend-12.png", "alt": "Мокап о нас" },
+        { "src": "img/Dekaland/dekalend-13.png", "alt": "Футер кейса" }
       ]
     },
     {
       "title": "Редизайн сайта FDY Music",
       "tag": "UI/UX",
       "description": "Онлайн-сервис для бронирования студий звукозаписи с лицензионной фоновой музыкой.",
-<<<<<<< HEAD
-      "cover": "img/Frame-1.png",
+      "cover": "img/FDY_Music/frame-1.png",
       "screens": [
-        {
-          "src": "img/Frame 1.png",
-          "alt": ""
-        },
-        {
-          "src": "img/Frame 2.png",
-          "alt": ""
-        },
-        {
-          "src": "img/Frame 3.png",
-          "alt": ""
-        },
-        {
-          "src": "img/Frame 4.png",
-          "alt": ""
-        },
-        {
-          "src": "img/Frame 5.png",
-          "alt": ""
-        },
-        {
-          "src": "img/Frame 6.png",
-          "alt": ""
-        },
-        {
-          "src": "img/Frame 7.png",
-          "alt": ""
-        },
-        {
-          "src": "img/Frame 8.png",
-          "alt": ""
-        },
-        {
-          "src": "img/Frame 9.png",
-          "alt": ""
-=======
-      "cover": "img/frame-1.png",
-      "screens": [
-        {
-          "src": "img/frame-1.png",
-          "alt": "Главный экран"
-        },
-        {
-          "src": "img/frame-2.png",
-          "alt": "Экран 2"
-        },
-        {
-          "src": "img/frame-3.png",
-          "alt": "Экран 3"
-        },
-        {
-          "src": "img/frame-4.png",
-          "alt": "Экран 4"
-        },
-        {
-          "src": "img/frame-5.png",
-          "alt": "Экран 5"
-        },
-        {
-          "src": "img/frame-6.png",
-          "alt": "Экран 6"
-        },
-        {
-          "src": "img/frame-7.png",
-          "alt": "Экран 7"
-        },
-        {
-          "src": "img/frame-8.png",
-          "alt": "Экран 8"
-        },
-        {
-          "src": "img/frame-9.png",
-          "alt": "Экран 9"
->>>>>>> eed5572b125174ec30b060b3d49ff89f575c2da1
-        }
+        { "src": "img/FDY_Music/frame-1.png", "alt": "Главный экран" },
+        { "src": "img/FDY_Music/frame-2.png", "alt": "Экран 2" },
+        { "src": "img/FDY_Music/frame-3.png", "alt": "Экран 3" },
+        { "src": "img/FDY_Music/frame-4.png", "alt": "Экран 4" },
+        { "src": "img/FDY_Music/frame-5.png", "alt": "Экран 5" },
+        { "src": "img/FDY_Music/frame-6.png", "alt": "Экран 6" },
+        { "src": "img/FDY_Music/frame-7.png", "alt": "Экран 7" },
+        { "src": "img/FDY_Music/frame-8.png", "alt": "Экран 8" },
+        { "src": "img/FDY_Music/frame-9.png", "alt": "Экран 9" }
       ]
-    },
-    {
-      "title": "Второй кейс",
-      "tag": "UI/UX",
-      "description": "Короткое описание второго учебного проекта.",
-      "cover": "",
-      "screens": []
     }
   ]
 }
