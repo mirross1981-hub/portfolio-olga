@@ -24,7 +24,6 @@ collections:
                 name: "cover"
                 widget: "image"
                 required: false
-                choose_folder: true
                 media_folder: "img"
                 public_folder: "img"
               - label: "Экраны"
@@ -36,7 +35,6 @@ collections:
                     name: "src"
                     widget: "image"
                     required: false
-                    choose_folder: true
                     media_folder: "img"
                     public_folder: "img"
                   - { label: "Описание", name: "alt", widget: "string", required: false }
@@ -52,6 +50,5 @@ collections:
             name: "resume"
             widget: "file"
             required: false
-            choose_folder: true
             media_folder: "img"
             public_folder: "img"
