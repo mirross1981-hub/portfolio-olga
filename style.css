@@ -124,39 +124,6 @@ h1 {
   line-height: 1.3;
 }
 
-.resume-link {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.75);
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color 0.25s ease, transform 0.25s ease;
-  padding: 8px 0;
-}
-
-.resume-link:hover {
-  color: #57d5c9;
-  transform: translateX(4px);
-}
-
-.resume-link svg {
-  color: #57d5c9;
-  transition: transform 0.25s ease;
-}
-
-.resume-link:hover svg {
-  transform: translateY(-2px);
-}
-
-.resume-link.hidden {
-  display: none;
-}
-
 /* --- Иконки контактов --- */
 .contact-icons {
   display: flex;
@@ -544,7 +511,7 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .case-block, .case-cover, .icon-link, .show-more-btn, .popup-close-circle, .footer-link, .resume-link {
+  .case-block, .case-cover, .icon-link, .show-more-btn, .popup-close-circle, .footer-link {
     transition: none !important;
     transform: none !important;
     animation: none !important;

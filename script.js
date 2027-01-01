@@ -198,12 +198,6 @@ Promise.all([
   works = casesData.works || [];
   if (projectCountEl) projectCountEl.textContent = works.length;
 
-  const resumeLink = document.getElementById("resume-link");
-  if (resumeLink && siteData && siteData.resume) {
-    resumeLink.href = siteData.resume;
-    resumeLink.classList.remove("hidden");
-  }
-
-  renderWorks();
+    renderWorks();
 })
 .catch(error => console.error("Не удалось загрузить данные:", error));
