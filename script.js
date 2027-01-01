@@ -25,7 +25,7 @@ const CONTACT_LINKS = [
 
 function renderContactIcons() {
   const container = document.querySelector(".contact-icons");
-  if (!container) return; // ошибка 2: не создаём дубль, если нет в HTML
+  if (!container) return;
   
   container.innerHTML = "";
   CONTACT_LINKS.forEach(function (contact) {
@@ -40,18 +40,23 @@ function renderContactIcons() {
   });
 }
 
-/* --- Рендер кейсов --- */
+/* --- Рендер кейсов (новые первыми) --- */
 function renderWorks(append = false) {
   if (!append) list.innerHTML = "";
-  const limit = append ? works.length : Math.min(visibleCount, works.length);
+  
+  // Новые кейсы первыми: разворачиваем массив
+  const sortedWorks = [...works].reverse();
+  const limit = append ? sortedWorks.length : Math.min(visibleCount, sortedWorks.length);
   const startIndex = append ? visibleCount : 0;
 
   for (let i = startIndex; i < limit; i++) {
-    const work = works[i];
+    const work = sortedWorks[i];
     const block = document.createElement("article");
     block.className = "case-block";
-    block.dataset.index = i;
-    block.setAttribute("tabindex", "0"); // ошибка 9: клавиатурная навигация
+    // Сохраняем оригинальный индекс в массиве works (до reverse)
+    const originalIndex = works.length - 1 - i;
+    block.dataset.index = originalIndex;
+    block.setAttribute("tabindex", "0");
     block.setAttribute("role", "button");
     block.setAttribute("aria-label", "Открыть кейс: " + work.title);
 
@@ -74,7 +79,7 @@ function renderWorks(append = false) {
     list.append(block);
   }
 
-  if (works.length > visibleCount && !append) {
+  if (sortedWorks.length > visibleCount && !append) {
     showMoreBtn.hidden = false;
   } else {
     showMoreBtn.hidden = true;
@@ -91,9 +96,9 @@ function observeElements() {
     return;
   }
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add("is-visible"), index * 100);
+        setTimeout(() => entry.target.classList.add("is-visible"), 50);
         observer.unobserve(entry.target);
       }
     });
@@ -169,12 +174,13 @@ function closePopup() {
   document.body.style.overflow = "";
 }
 
+// Клик по карточке — используем сохранённый оригинальный индекс
 list.addEventListener("click", function (event) {
   const block = event.target.closest(".case-block");
   if (block) openPopup(Number(block.dataset.index));
 });
 
-// ошибка 9: клавиатурная навигация (Enter/Space)
+// Клавиатурная навигация (Enter/Space)
 list.addEventListener("keydown", function (event) {
   if (event.key === "Enter" || event.key === " ") {
     const block = event.target.closest(".case-block");
@@ -185,8 +191,8 @@ list.addEventListener("keydown", function (event) {
   }
 });
 
+// Закрытие попапа
 popup.addEventListener("click", function (event) {
-  // ошибка 3: точная проверка клика по фону
   if (event.target.closest("[data-close]") || event.target === popup || event.target === popupContent.parentElement) {
     closePopup();
   }
@@ -208,10 +214,10 @@ Promise.all([
 ])
 .then(([casesData, siteData]) => {
   works = casesData.works || [];
-  if (projectCountEl) projectCountEl.textContent = works.length; // ошибка 4: подставляем число
+  if (projectCountEl) projectCountEl.textContent = works.length;
   renderWorks();
 })
 .catch(error => {
   console.error("Не удалось загрузить данные:", error);
-  if (worksError) worksError.hidden = false; // ошибка 8: показываем fallback
+  if (worksError) worksError.hidden = false;
 });
