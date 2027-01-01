@@ -26,7 +26,7 @@ const CONTACT_LINKS = [
 function renderContactIcons() {
   const container = document.querySelector(".contact-icons");
   if (!container) return;
-  
+
   container.innerHTML = "";
   CONTACT_LINKS.forEach(function (contact) {
     const link = document.createElement("a");
@@ -43,7 +43,7 @@ function renderContactIcons() {
 /* --- Рендер кейсов (новые первыми) --- */
 function renderWorks(append = false) {
   if (!append) list.innerHTML = "";
-  
+
   // Новые кейсы первыми: разворачиваем массив
   const sortedWorks = [...works].reverse();
   const limit = append ? sortedWorks.length : Math.min(visibleCount, sortedWorks.length);
@@ -144,9 +144,10 @@ function renderPopup(work) {
       item.classList.add("popup-screen-image");
       const img = document.createElement("img");
       img.src = screen.src;
-      img.alt = screen.alt || "";
+      img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
+      img.onerror = function () { this.style.display = "none"; };
       item.append(img);
     } else {
       const caption = document.createElement("h3");
@@ -174,7 +175,7 @@ function closePopup() {
   document.body.style.overflow = "";
 }
 
-// Клик по карточке — используем сохранённый оригинальный индекс
+// Клик по карточке
 list.addEventListener("click", function (event) {
   const block = event.target.closest(".case-block");
   if (block) openPopup(Number(block.dataset.index));
