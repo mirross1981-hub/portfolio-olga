@@ -168,6 +168,11 @@ function openPopup(index) {
   popupContent.scrollTop = 0;
   if (popupContent.parentElement) popupContent.parentElement.scrollTop = 0;
   popup.focus({ preventScroll: true });
+
+  // Отправка события в Яндекс Метрику: открыт кейс
+  if (typeof ym === "function") {
+    ym(116776404, "reachGoal", "open_case", { title: works[index].title });
+  }
 }
 
 function closePopup() {
