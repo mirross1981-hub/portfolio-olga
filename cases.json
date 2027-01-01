@@ -25,17 +25,17 @@
       "title": "Редизайн сайта FDY Music",
       "tag": "UI/UX",
       "description": "Онлайн-сервис для бронирования студий звукозаписи с лицензионной фоновой музыкой.",
-      "cover": "img/FDY_Music/frame-1.png",
+      "cover": "img/FDY_Music/frame-01.png",
       "screens": [
-        { "src": "img/FDY_Music/frame-1.png", "alt": "Главный экран" },
-        { "src": "img/FDY_Music/frame-2.png", "alt": "Экран 2" },
-        { "src": "img/FDY_Music/frame-3.png", "alt": "Экран 3" },
-        { "src": "img/FDY_Music/frame-4.png", "alt": "Экран 4" },
-        { "src": "img/FDY_Music/frame-5.png", "alt": "Экран 5" },
-        { "src": "img/FDY_Music/frame-6.png", "alt": "Экран 6" },
-        { "src": "img/FDY_Music/frame-7.png", "alt": "Экран 7" },
-        { "src": "img/FDY_Music/frame-8.png", "alt": "Экран 8" },
-        { "src": "img/FDY_Music/frame-9.png", "alt": "Экран 9" }
+        { "src": "img/FDY_Music/frame-01.png", "alt": "Главный экран" },
+        { "src": "img/FDY_Music/frame-02.png", "alt": "Экран 2" },
+        { "src": "img/FDY_Music/frame-03.png", "alt": "Экран 3" },
+        { "src": "img/FDY_Music/frame-04.png", "alt": "Экран 4" },
+        { "src": "img/FDY_Music/frame-05.png", "alt": "Экран 5" },
+        { "src": "img/FDY_Music/frame-06.png", "alt": "Экран 6" },
+        { "src": "img/FDY_Music/frame-07.png", "alt": "Экран 7" },
+        { "src": "img/FDY_Music/frame-08.png", "alt": "Экран 8" },
+        { "src": "img/FDY_Music/frame-09.png", "alt": "Экран 9" }
       ]
     }
   ]
