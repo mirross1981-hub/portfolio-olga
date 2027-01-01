@@ -5,6 +5,12 @@
       "tag": "Лендинг, UI/UX",
       "description": "Концепт лендинга магазина скейтбордов для молодой аудитории.",
       "cover": "img/Dekaland/dekalend-01.png",
+      "externalLinks": [
+        {
+          "label": "Dprofile",
+          "url": "https://dprofile.ru/case/194913/internet-magazin-skeitbordov-i-aksessuarov-k-nim"
+        }
+      ],
       "screens": [
         {
           "src": "img/Dekaland/dekalend-01.png",
@@ -65,6 +71,12 @@
       "tag": "Редизайн. Сайт. UI/UX",
       "description": "Онлайн-сервис для бронирования студий звукозаписи с лицензионной фоновой музыкой.",
       "cover": "img/FDY_Music/frame-01.jpg",
+      "externalLinks": [
+        {
+          "label": "Dprofile",
+          "url": "https://dprofile.ru/case/204887/redizain-saita-fdy-music"
+        }
+      ],
       "screens": [
         {
           "src": "img/FDY_Music/frame-01.png",

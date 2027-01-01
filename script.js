@@ -173,6 +173,54 @@ function openPopup(index) {
   if (typeof ym === "function") {
     ym(116776404, "reachGoal", "open_case", { title: works[index].title });
   }
+  function renderPopup(work) {
+  popupContent.innerHTML = "";
+  const header = document.createElement("div");
+  header.className = "popup-header";
+  const heading = document.createElement("h2");
+  heading.className = "popup-title";
+  heading.textContent = work.title;
+  header.append(heading, closeButton);
+  popupContent.append(header);
+
+  const screens = work.screens && work.screens.length > 0 ? work.screens : caseTemplate;
+  screens.forEach(function (screen) {
+    const item = document.createElement("section");
+    item.className = "popup-screen";
+    if (screen.src) {
+      item.classList.add("popup-screen-image");
+      const img = document.createElement("img");
+      img.src = screen.src;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.onerror = function () { this.style.display = "none"; };
+      item.append(img);
+    } else {
+      const caption = document.createElement("h3");
+      caption.textContent = screen.caption;
+      const text = document.createElement("p");
+      text.textContent = screen.text;
+      item.append(caption, text);
+    }
+    popupContent.append(item);
+  });
+
+  // Блок внешних ссылок
+  if (work.externalLinks && work.externalLinks.length > 0) {
+    const externalBlock = document.createElement("section");
+    externalBlock.className = "popup-screen";
+    externalBlock.innerHTML = `
+      <h3>Смотреть на других платформах</h3>
+      <div class="external-links-container">
+        ${work.externalLinks.map(link => `
+          <a href="${link.url}" target="_blank" rel="noopener" class="external-link-btn">${link.label} →</a>
+        `).join('')}
+      </div>
+    `;
+    popupContent.append(externalBlock);
+  }
+}
 }
 
 function closePopup() {

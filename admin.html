@@ -369,6 +369,42 @@
       justify-content: center;
     }
 
+    .external-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .external-link-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .external-link-item-header {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    .external-link-item input {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .external-link-item input:last-child {
+      margin-bottom: 0;
+    }
+
     .analytics-block {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -508,6 +544,28 @@
           <div class="screens-list" id="screens-list"></div>
         </div>
 
+        <div class="form-group">
+          <label>Внешние ссылки (1-3)</label>
+          <div class="convert-hint">Добавь ссылки на Behance, Dprofile или другие платформы. Пустые поля не будут отображаться.</div>
+          <div class="external-links-list" id="external-links-list">
+            <div class="external-link-item">
+              <div class="external-link-item-header">Ссылка 1</div>
+              <input type="text" placeholder="Название (например: Dprofile)" id="ext-link-1-label">
+              <input type="text" placeholder="URL (https://...)" id="ext-link-1-url">
+            </div>
+            <div class="external-link-item">
+              <div class="external-link-item-header">Ссылка 2</div>
+              <input type="text" placeholder="Название (например: Behance)" id="ext-link-2-label">
+              <input type="text" placeholder="URL (https://...)" id="ext-link-2-url">
+            </div>
+            <div class="external-link-item">
+              <div class="external-link-item-header">Ссылка 3</div>
+              <input type="text" placeholder="Название" id="ext-link-3-label">
+              <input type="text" placeholder="URL (https://...)" id="ext-link-3-url">
+            </div>
+          </div>
+        </div>
+
         <div class="analytics-block">
           <h3>📈 Аналитика</h3>
           <p>Просмотры кейсов и посещаемость сайта доступны в <a href="https://metrika.yandex.ru" target="_blank" class="analytics-link">Яндекс Метрике</a>.</p>
@@ -622,49 +680,16 @@
       document.getElementById('case-description').value = caseItem.description || '';
       document.getElementById('cover-path').value = caseItem.cover || '';
 
-function renderScreensList(screens) {
-  const list = document.getElementById('screens-list');
-  list.innerHTML = '';
+      // Заполняем внешние ссылки
+      const externalLinks = caseItem.externalLinks || [];
+      for (let i = 1; i <= 3; i++) {
+        const link = externalLinks[i - 1] || {};
+        document.getElementById(`ext-link-${i}-label`).value = link.label || '';
+        document.getElementById(`ext-link-${i}-url`).value = link.url || '';
+      }
 
-  screens.forEach((screen, index) => {
-    const fileName = screen.src ? screen.src.split('/').pop() : 'Не выбран';
-    const item = document.createElement('div');
-    item.className = 'screen-item';
-    item.innerHTML = `
-      <div class="screen-item-preview" style="background-image: url('${screen.src || ''}')"></div>
-      <div class="screen-item-info">
-        <div class="screen-item-title">Экран ${index + 1}: ${fileName}</div>
-        <input type="text" placeholder="Путь к картинке (img/FDY_Music/frame-01.webp)" value="${screen.src || ''}" data-screen-src="${index}">
-        <input type="text" placeholder="Описание" value="${screen.alt || ''}" data-screen-alt="${index}" style="margin-top: 4px;">
-      </div>
-      <button class="screen-item-remove" data-remove-screen="${index}">✕</button>
-    `;
-    list.appendChild(item);
-  });
-
-  list.querySelectorAll('[data-remove-screen]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const idx = parseInt(e.target.dataset.removeScreen);
-      cases[currentCaseIndex].screens.splice(idx, 1);
-      renderScreensList(cases[currentCaseIndex].screens);
-    });
-  });
-
-  list.querySelectorAll('[data-screen-alt]').forEach(input => {
-    input.addEventListener('input', (e) => {
-      const idx = parseInt(e.target.dataset.screenAlt);
-      cases[currentCaseIndex].screens[idx].alt = e.target.value;
-    });
-  });
-
-  list.querySelectorAll('[data-screen-src]').forEach(input => {
-    input.addEventListener('input', (e) => {
-      const idx = parseInt(e.target.dataset.screenSrc);
-      cases[currentCaseIndex].screens[idx].src = e.target.value;
-      renderScreensList(cases[currentCaseIndex].screens);
-    });
-  });
-}      renderCaseList();
+      renderScreensList(caseItem.screens || []);
+      renderCaseList();
     }
 
     // Выбор папки
@@ -715,13 +740,15 @@ function renderScreensList(screens) {
       list.innerHTML = '';
 
       screens.forEach((screen, index) => {
+        const fileName = screen.src ? screen.src.split('/').pop() : 'Не выбран';
         const item = document.createElement('div');
         item.className = 'screen-item';
         item.innerHTML = `
           <div class="screen-item-preview" style="background-image: url('${screen.src || ''}')"></div>
           <div class="screen-item-info">
-            <div class="screen-item-title">Экран ${index + 1}</div>
-            <input type="text" placeholder="Описание" value="${screen.alt || ''}" data-screen-alt="${index}">
+            <div class="screen-item-title">Экран ${index + 1}: ${fileName}</div>
+            <input type="text" placeholder="Путь к картинке (img/FDY_Music/frame-01.webp)" value="${screen.src || ''}" data-screen-src="${index}">
+            <input type="text" placeholder="Описание" value="${screen.alt || ''}" data-screen-alt="${index}" style="margin-top: 4px;">
           </div>
           <button class="screen-item-remove" data-remove-screen="${index}">✕</button>
         `;
@@ -740,6 +767,14 @@ function renderScreensList(screens) {
         input.addEventListener('input', (e) => {
           const idx = parseInt(e.target.dataset.screenAlt);
           cases[currentCaseIndex].screens[idx].alt = e.target.value;
+        });
+      });
+
+      list.querySelectorAll('[data-screen-src]').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const idx = parseInt(e.target.dataset.screenSrc);
+          cases[currentCaseIndex].screens[idx].src = e.target.value;
+          renderScreensList(cases[currentCaseIndex].screens);
         });
       });
     }
@@ -771,6 +806,25 @@ function renderScreensList(screens) {
       if (currentCaseIndex !== null) cases[currentCaseIndex].cover = e.target.value;
     });
 
+    // Сохранение внешних ссылок
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById(`ext-link-${i}-label`).addEventListener('input', updateExternalLinks);
+      document.getElementById(`ext-link-${i}-url`).addEventListener('input', updateExternalLinks);
+    }
+
+    function updateExternalLinks() {
+      if (currentCaseIndex === null) return;
+      const links = [];
+      for (let i = 1; i <= 3; i++) {
+        const label = document.getElementById(`ext-link-${i}-label`).value.trim();
+        const url = document.getElementById(`ext-link-${i}-url`).value.trim();
+        if (label && url) {
+          links.push({ label, url });
+        }
+      }
+      cases[currentCaseIndex].externalLinks = links;
+    }
+
     // Добавление кейса
     document.getElementById('add-case-btn').addEventListener('click', () => {
       cases.push({
@@ -778,7 +832,8 @@ function renderScreensList(screens) {
         tag: '',
         description: '',
         cover: '',
-        screens: []
+        screens: [],
+        externalLinks: []
       });
       selectCase(cases.length - 1);
       showNotification('✅ Кейс добавлен');
