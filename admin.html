@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка портфолио</title>
+  <style>
+    :root {
+      --bg: #0b2023;
+      --surface: #112a2e;
+      --surface-hover: #1a3a3f;
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.7);
+      --accent: #57d5c9;
+      --accent-hover: #27858f;
+      --border: rgba(87, 213, 201, 0.2);
+      --danger: #e74c3c;
+      --success: #2ecc71;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-hover: #e8ecf1;
+      --text: #1a1a1a;
+      --text-muted: rgba(0, 0, 0, 0.6);
+      --accent: #1d6a73;
+      --accent-hover: #27858f;
+      --border: rgba(29, 106, 115, 0.2);
+      --danger: #e74c3c;
+      --success: #2ecc71;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 32px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-header h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      opacity: 0.9;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface-hover);
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 0;
+      min-height: calc(100vh - 80px);
+    }
+
+    .cases-sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .case-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .case-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .case-card.active {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .case-card-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-hover);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .case-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .case-card-tag {
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .editor-panel {
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .editor-header h2 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .folder-selector {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .folder-selector input {
+      flex: 1;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .preview-item {
+      position: relative;
+      aspect-ratio: 1;
+      background: var(--surface-hover);
+      border-radius: 6px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .preview-item:hover {
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .preview-item.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .preview-item-name {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      font-size: 10px;
+      padding: 4px;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .screens-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .screen-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .screen-item-preview {
+      width: 80px;
+      height: 60px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .screen-item-info {
+      flex: 1;
+    }
+
+    .screen-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .screen-item input {
+      width: 100%;
+      padding: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .screen-item-remove {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .analytics-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 32px;
+    }
+
+    .analytics-block h3 {
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .analytics-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .analytics-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .notification {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--success);
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .notification.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+      .cases-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <h1>📊 Админка портфолио</h1>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="save-btn">💾 Скачать cases.json</button>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="cases-sidebar">
+      <div class="sidebar-header">
+        <h2>Кейсы</h2>
+        <button class="btn btn-secondary" id="add-case-btn">+ Добавить</button>
+      </div>
+      <div class="case-list" id="case-list"></div>
+    </aside>
+
+    <main class="editor-panel" id="editor-panel">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state-icon">📁</div>
+        <p>Выберите кейс из списка слева или создайте новый</p>
+      </div>
+
+      <div id="editor-content" style="display: none;">
+        <div class="editor-header">
+          <h2 id="editor-title">Редактирование кейса</h2>
+          <button class="btn btn-danger" id="delete-case-btn">🗑 Удалить кейс</button>
+        </div>
+
+        <div class="form-group">
+          <label for="case-title">Название</label>
+          <input type="text" id="case-title" placeholder="Например: Редизайн сайта FDY Music">
+        </div>
+
+        <div class="form-group">
+          <label for="case-tag">Теги</label>
+          <input type="text" id="case-tag" placeholder="Например: UI/UX, Лендинг">
+        </div>
+
+        <div class="form-group">
+          <label for="case-description">Описание</label>
+          <textarea id="case-description" placeholder="Краткое описание проекта..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Обложка</label>
+          <div class="folder-selector">
+            <input type="text" id="folder-path" placeholder="img/FDY_Music">
+            <button class="btn btn-secondary" id="select-folder-btn">📁 Выбрать папку</button>
+            <input type="file" id="folder-input" webkitdirectory directory style="display: none;">
+          </div>
+          <div class="preview-grid" id="folder-preview"></div>
+          <div class="form-group" style="margin-top: 16px;">
+            <label for="cover-path">Путь к обложке</label>
+            <input type="text" id="cover-path" placeholder="img/FDY_Music/frame-01.png">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Экраны кейса</label>
+          <button class="btn btn-secondary" id="add-screen-btn">+ Добавить экран</button>
+          <div class="screens-list" id="screens-list"></div>
+        </div>
+
+        <div class="analytics-block">
+          <h3>📈 Аналитика</h3>
+          <p>Просмотры кейсов и посещаемость сайта доступны в <a href="https://metrika.yandex.ru" target="_blank" class="analytics-link">Яндекс Метрике</a>.</p>
+          <p style="margin-top: 12px; font-size: 14px; color: var(--text-muted);">
+            Счётчик Метрики уже встроен в сайт. Данные обновляются в реальном времени.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="notification" id="notification"></div>
+
+  <script>
+    let cases = [];
+    let currentCaseIndex = null;
+    let folderFiles = [];
+
+    // Тема
+    const themeToggle = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('admin-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('admin-theme', next);
+      themeToggle.textContent = next === 'dark' ? '🌙' : '☀️';
+    });
+
+    // Уведомления
+    function showNotification(message) {
+      const notif = document.getElementById('notification');
+      notif.textContent = message;
+      notif.classList.add('show');
+      setTimeout(() => notif.classList.remove('show'), 3000);
+    }
+
+    // Загрузка cases.json
+    async function loadCases() {
+      try {
+        const response = await fetch('cases.json');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        cases = data.works || [];
+        renderCaseList();
+      } catch (error) {
+        console.error('Ошибка загрузки cases.json:', error);
+        showNotification('❌ Не удалось загрузить cases.json');
+      }
+    }
+
+    // Рендер списка кейсов
+    function renderCaseList() {
+      const list = document.getElementById('case-list');
+      list.innerHTML = '';
+
+      cases.forEach((caseItem, index) => {
+        const card = document.createElement('div');
+        card.className = 'case-card' + (index === currentCaseIndex ? ' active' : '');
+        card.innerHTML = `
+          <div class="case-card-cover" style="background-image: url('${caseItem.cover || ''}')"></div>
+          <div class="case-card-title">${caseItem.title || 'Без названия'}</div>
+          <div class="case-card-tag">${caseItem.tag || 'Без тега'}</div>
+        `;
+        card.addEventListener('click', () => selectCase(index));
+        list.appendChild(card);
+      });
+    }
+
+    // Выбор кейса
+    function selectCase(index) {
+      currentCaseIndex = index;
+      document.getElementById('empty-state').style.display = 'none';
+      document.getElementById('editor-content').style.display = 'block';
+
+      const caseItem = cases[index];
+      document.getElementById('case-title').value = caseItem.title || '';
+      document.getElementById('case-tag').value = caseItem.tag || '';
+      document.getElementById('case-description').value = caseItem.description || '';
+      document.getElementById('cover-path').value = caseItem.cover || '';
+
+      renderScreensList(caseItem.screens || []);
+      renderCaseList();
+    }
+
+    // Выбор папки
+    document.getElementById('select-folder-btn').addEventListener('click', () => {
+      document.getElementById('folder-input').click();
+    });
+
+    document.getElementById('folder-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      folderFiles = files.filter(f => f.type.startsWith('image/'));
+      renderFolderPreview();
+    });
+
+    // Рендер превью папки
+    function renderFolderPreview() {
+      const preview = document.getElementById('folder-preview');
+      preview.innerHTML = '';
+
+      folderFiles.forEach(file => {
+        const item = document.createElement('div');
+        item.className = 'preview-item';
+        item.style.backgroundImage = `url('${URL.createObjectURL(file)}')`;
+        item.innerHTML = `<div class="preview-item-name">${file.name}</div>`;
+        item.addEventListener('click', () => {
+          const path = document.getElementById('folder-path').value || 'img';
+          const fullPath = `${path}/${file.name}`;
+          document.getElementById('cover-path').value = fullPath;
+          if (currentCaseIndex !== null) {
+            cases[currentCaseIndex].cover = fullPath;
+            renderCaseList();
+          }
+          showNotification(`✅ Обложка: ${file.name}`);
+        });
+        preview.appendChild(item);
+      });
+    }
+
+    // Список экранов
+    function renderScreensList(screens) {
+      const list = document.getElementById('screens-list');
+      list.innerHTML = '';
+
+      screens.forEach((screen, index) => {
+        const item = document.createElement('div');
+        item.className = 'screen-item';
+        item.innerHTML = `
+          <div class="screen-item-preview" style="background-image: url('${screen.src || ''}')"></div>
+          <div class="screen-item-info">
+            <div class="screen-item-title">Экран ${index + 1}</div>
+            <input type="text" placeholder="Описание" value="${screen.alt || ''}" data-screen-alt="${index}">
+          </div>
+          <button class="screen-item-remove" data-remove-screen="${index}">✕</button>
+        `;
+        list.appendChild(item);
+      });
+
+      list.querySelectorAll('[data-remove-screen]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = parseInt(e.target.dataset.removeScreen);
+          cases[currentCaseIndex].screens.splice(idx, 1);
+          renderScreensList(cases[currentCaseIndex].screens);
+        });
+      });
+
+      list.querySelectorAll('[data-screen-alt]').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const idx = parseInt(e.target.dataset.screenAlt);
+          cases[currentCaseIndex].screens[idx].alt = e.target.value;
+        });
+      });
+    }
+
+    // Добавление экрана
+    document.getElementById('add-screen-btn').addEventListener('click', () => {
+      if (currentCaseIndex === null) return;
+      if (!cases[currentCaseIndex].screens) {
+        cases[currentCaseIndex].screens = [];
+      }
+      cases[currentCaseIndex].screens.push({ src: '', alt: '' });
+      renderScreensList(cases[currentCaseIndex].screens);
+    });
+
+    // Сохранение полей
+    document.getElementById('case-title').addEventListener('input', (e) => {
+      if (currentCaseIndex !== null) cases[currentCaseIndex].title = e.target.value;
+    });
+
+    document.getElementById('case-tag').addEventListener('input', (e) => {
+      if (currentCaseIndex !== null) cases[currentCaseIndex].tag = e.target.value;
+    });
+
+    document.getElementById('case-description').addEventListener('input', (e) => {
+      if (currentCaseIndex !== null) cases[currentCaseIndex].description = e.target.value;
+    });
+
+    document.getElementById('cover-path').addEventListener('input', (e) => {
+      if (currentCaseIndex !== null) cases[currentCaseIndex].cover = e.target.value;
+    });
+
+    // Добавление кейса
+    document.getElementById('add-case-btn').addEventListener('click', () => {
+      cases.push({
+        title: 'Новый кейс',
+        tag: '',
+        description: '',
+        cover: '',
+        screens: []
+      });
+      selectCase(cases.length - 1);
+      showNotification('✅ Кейс добавлен');
+    });
+
+    // Удаление кейса
+    document.getElementById('delete-case-btn').addEventListener('click', () => {
+      if (currentCaseIndex === null) return;
+      if (confirm('Удалить этот кейс?')) {
+        cases.splice(currentCaseIndex, 1);
+        currentCaseIndex = null;
+        document.getElementById('empty-state').style.display = 'block';
+        document.getElementById('editor-content').style.display = 'none';
+        renderCaseList();
+        showNotification('🗑 Кейс удалён');
+      }
+    });
+
+    // Скачивание cases.json
+    document.getElementById('save-btn').addEventListener('click', () => {
+      const data = { works: cases };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cases.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showNotification('💾 cases.json скачан');
+    });
+
+    // Инициализация
+    loadCases();
+  </script>
+</body>
+</html>
